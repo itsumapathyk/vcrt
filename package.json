@@ -1,0 +1,13 @@
+{
+  "name": "vcrt-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-catalog.mjs",
+    "dev": "npm run build && wrangler pages dev --port 8788",
+    "deploy": "npm run build && wrangler pages deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

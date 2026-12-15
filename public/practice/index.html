@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Practice Lab: Selenium C#, Playwright Python, API, SQL | Vijaya Career Ready Technologies</title>
+<meta name="description" content="Practise QA and test automation questions on Selenium C#, Playwright Python, API testing, SQL, frameworks, manual testing and AI testing. Attempt a question, see the expected answer and understand why.">
+<meta name="theme-color" content="#10233f">
+<link rel="icon" href="/favicon.ico">
+<link rel="canonical" href="https://vcrt.pages.dev/practice/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vijaya Career Ready Technologies">
+<meta property="og:title" content="QA Practice Lab | Vijaya Career Ready Technologies">
+<meta property="og:description" content="Attempt QA and automation questions, see the expected answer and understand the explanation. Selenium C#, Playwright Python, API, SQL, framework, manual and AI testing.">
+<meta property="og:url" content="https://vcrt.pages.dev/practice/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"QA Practice Lab","url":"https://vcrt.pages.dev/practice/","description":"Practice questions for software testers covering Selenium with C#, Playwright with Python, API testing, SQL, automation frameworks, manual testing and AI testing. Learners register with an email address, attempt a question, then see the expected answer and an explanation.","learningResourceType":"Practice problems","educationalUse":"practice","inLanguage":"en","teaches":["Selenium with C#","Playwright with Python","API testing","SQL for testers","Test automation frameworks","Manual testing","AI-assisted testing"],"provider":{"@type":"EducationalOrganization","name":"Vijaya Career Ready Technologies","url":"https://vcrt.pages.dev/"}}
+</script>
+<style>
+  :root{--navy:#10233f;--navy2:#1b3a63;--blue:#2457d6;--blue-dark:#1c46b0;--green:#24a56a;--accent:#2457d6;--accent-ink:#ffffff;--bg:#f6f8fc;--card:#ffffff;--ink:#182235;--mute:#5b6a82;--line:#e4e9f2;--ok:#157347;--ok-bg:#e4f5ec;--warn:#9a5b00;--warn-bg:#fff2dc;--bad:#b3261e;--bad-bg:#fde9e7;--code-bg:#0b192d;--code-ink:#e7eef9;--focus:#1a73e8;box-sizing:border-box}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:inherit}
+h1,h2,h3{line-height:1.2;margin:0}
+.wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--accent);color:var(--accent-ink);padding:10px 14px;border-radius:8px;font-weight:700;z-index:50}
+.skip:focus{top:10px}
+/* lab */
+.lab{padding:28px 0 56px;margin-top:-28px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(16,35,63,.08)}
+.controls{padding:18px 18px 8px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.cat{font:inherit;cursor:pointer;border:1px solid var(--line);background:#f7f9fd;color:var(--ink);border-radius:12px;padding:9px 13px;text-align:left;line-height:1.3}
+.cat b{display:block;font-size:.95rem}
+.cat span{display:block;font-size:.8rem;color:var(--mute)}
+.cat:hover{border-color:var(--navy2)}
+.cat[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.cat[aria-pressed="true"] span{color:#cfe0f6}
+.row{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin-bottom:12px}
+.row label{display:grid;gap:4px;font-size:.82rem;font-weight:700;color:var(--mute)}
+select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-width:150px}
+.btn{font:inherit;font-weight:750;cursor:pointer;border-radius:10px;padding:11px 18px;border:2px solid var(--blue);background:var(--blue);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+.btn.ghost{background:#fff;color:var(--blue)}
+.btn.ghost:hover{background:#eef3ff}
+.btn.go{background:var(--green);border-color:var(--green)}
+.btn.go:hover{background:#1c8a57;border-color:#1c8a57}
+.btn.warn{background:#fff;color:var(--warn);border-color:var(--warn)}
+.btn.warn:hover{background:var(--warn-bg)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.spacer{flex:1}
+.progress{padding:0 18px 16px}
+.bar{height:10px;background:#e4eaf4;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.ptext{font-size:.88rem;color:var(--mute);margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.linkbtn{font:inherit;background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;cursor:pointer;font-size:.88rem}
+.qnav{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 14px;border-bottom:1px solid var(--line)}
+.qn{font:inherit;font-weight:700;font-size:.88rem;min-width:40px;height:38px;border-radius:8px;border:1px solid var(--line);background:#f7f9fd;cursor:pointer;color:var(--ink)}
+.qn.s-u{background:var(--ok-bg);border-color:#9bd3b5;color:var(--ok)}
+.qn.s-r{background:var(--warn-bg);border-color:#f0c88a;color:var(--warn)}
+.qn[aria-current="true"]{outline:3px solid var(--navy);outline-offset:1px}
+
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.tag{font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 10px;background:#e8eef8;color:var(--navy2)}
+.tag.lvl-Beginner{background:#e4f5ec;color:var(--ok)}
+.tag.lvl-Intermediate{background:#fff2dc;color:var(--warn)}
+.tag.lvl-Advanced{background:#fde9e7;color:var(--bad)}
+.tag.st{background:#fff;border:1px solid var(--line);color:var(--mute)}
+.qtitle{font-size:1.4rem;margin-bottom:10px}
+.prompt p{margin:0 0 10px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#eaf0f9;border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+pre.code{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:8px 0;font:.9rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+.codewrap{position:relative}
+.codewrap .lang{font-size:.75rem;font-weight:700;color:#9fb6d6;margin-bottom:-2px}
+.copy{position:absolute;top:22px;right:8px;font:inherit;font-size:.78rem;font-weight:700;background:#1d3558;color:#e7eef9;border:1px solid #365a8c;border-radius:8px;padding:4px 10px;cursor:pointer}
+.copy:hover{background:#27487a}
+fieldset{border:0;margin:14px 0 0;padding:0}
+legend{font-weight:700;margin-bottom:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:0 0 8px;cursor:pointer;background:#fff}
+.opt:hover{border-color:var(--navy2)}
+.opt input{margin-top:5px;accent-color:var(--navy)}
+.opt.good{background:var(--ok-bg);border-color:#7fc8a0}
+.opt.bad{background:var(--bad-bg);border-color:#e9a9a3}
+.opt .note{display:block;font-weight:700;font-size:.82rem;margin-top:2px}
+.opt.good .note{color:var(--ok)}
+.opt.bad .note{color:var(--bad)}
+.answerbox label.big{display:block;font-weight:700;margin:16px 0 6px}
+textarea{width:100%;min-height:150px;font:.92rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbfcff;color:var(--ink);resize:vertical}
+textarea.plain{font-family:inherit;font-size:1rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.msg{margin:12px 0 0;padding:10px 14px;border-radius:10px;font-weight:600}
+.msg.ok{background:var(--ok-bg);color:var(--ok)}
+.msg.bad{background:var(--bad-bg);color:var(--bad)}
+.msg.info{background:#eaf0fb;color:var(--navy2)}
+.reveal{margin-top:20px;border-top:2px solid var(--line);padding-top:18px}
+.reveal h3{font-size:1.05rem;margin:16px 0 6px}
+.reveal h3:first-child{margin-top:0}
+.reveal ul.list{margin:6px 0 0;padding-left:22px}
+.reveal ul.list li{margin:4px 0}
+.checks label{display:flex;gap:9px;align-items:flex-start;margin:6px 0;cursor:pointer}
+.checks input{margin-top:5px;accent-color:var(--ok)}
+.expl{background:#f3f7fd;border-left:5px solid var(--navy2);border-radius:8px;padding:12px 16px}
+.expl p{margin:0}
+.pager{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+.empty{padding:34px 20px;text-align:center;color:var(--mute)}
+/* footer sections */
+.note{padding:0 0 48px}
+.callout{background:linear-gradient(120deg,#10233f,#1e4387);color:#fff;border-radius:23px;padding:34px 36px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+.callout h2{font-size:1.35rem}
+.callout p{margin:6px 0 0;color:#d4deef;max-width:56ch}
+.callout .btns{display:flex;flex-wrap:wrap;gap:10px}
+.callout .btn{border-color:#fff;background:#fff;color:var(--navy);text-decoration:none;display:inline-block}
+.callout .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.fine{font-size:.88rem;color:var(--mute);margin:18px 0 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* header (same look as the main VCRT site) */
+  a{color:inherit;text-decoration:none}
+  header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .top-contact{background:var(--navy);color:#fff;font-size:14px}
+  .top-contact .wrap{min-height:38px;display:flex;align-items:center;justify-content:flex-end;gap:16px}
+  .top-contact a{color:#fff;font-weight:800;white-space:nowrap}
+  .top-contact a:hover{color:#8df0ba}
+  .nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--navy)}
+  .brand-logo{display:block;width:220px;max-width:34vw;height:68px;object-fit:contain;object-position:left center}
+  .nav-links{display:flex;gap:25px;align-items:center;font-size:14px;font-weight:650;color:#34445e}
+  .nav-links a:hover{color:var(--blue)}
+  .nav-links a.nav-lab{color:var(--blue);font-weight:800}
+  .nav-links a[aria-current="page"]{border-bottom:2px solid var(--blue)}
+  .nav-toggle{display:none;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid #cbd5e5;border-radius:10px;background:#fff;color:var(--navy);font-size:22px;line-height:1;cursor:pointer}
+  /* hero */
+  .hero{background:radial-gradient(circle at 80% 20%,rgba(36,87,214,.12),transparent 30%),linear-gradient(135deg,#f7f9ff 0%,#eef4ff 100%);padding:54px 0 64px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#e4f8ed;color:#137849;border-radius:999px;padding:7px 12px;font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:800}
+  .hero h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-1.5px;margin:18px 0 14px;color:var(--navy)}
+  .hero h1 em{font-style:normal;color:var(--blue)}
+  .hero p{max-width:62ch;margin:0;color:var(--mute);font-size:1.1rem}
+  .facts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+  .facts li{border:1px solid #cbd5e5;background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.9rem;color:#34445e}
+  /* footer */
+  footer{background:#0b192d;color:#d8e1ef;padding:28px 0;font-size:13px}
+  .footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+  footer strong{color:#fff}
+  footer a{color:#8df0ba;font-weight:700}
+  .whatsapp{position:fixed;bottom:20px;right:20px;z-index:25;border-radius:999px;background:#20b86a;color:#fff;padding:13px 18px;font-weight:800;box-shadow:0 8px 25px rgba(0,0,0,.18)}
+  .nav-links{gap:18px}
+  .nav-links a,.nav>.btn{white-space:nowrap}
+  @media(max-width:1180px){
+    .nav-links{display:none}
+    .nav-toggle{display:inline-flex}
+    .nav>.btn{margin-left:auto}
+    .nav-links.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 20px 18px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(16,35,63,.12)}
+    .nav-links.open a{width:100%;padding:11px 0;font-size:16px;border-bottom:1px solid var(--line);white-space:normal}
+  }
+  @media(max-width:850px){.hero{padding:40px 0 52px}}
+  @media(max-width:560px){.wrap{width:min(100% - 28px,1120px)}.nav{min-height:68px;gap:10px}.brand-logo{width:165px;max-width:48vw;height:58px}.nav>.btn{padding:10px 12px;font-size:12px;margin-left:auto}.top-contact .wrap{justify-content:center}.top-contact .contact-hint{display:none}.whatsapp{bottom:12px;right:12px;padding:11px 14px;font-size:13px}}
+  @media(max-width:380px){.brand-logo{width:120px;max-width:36vw;height:50px}.nav>.btn{padding:9px 10px;font-size:11px}.nav-toggle{width:38px;height:38px}.nav{gap:8px}}
+
+@media(max-width:640px){.qbody{padding:18px 14px 22px}.controls{padding:14px 12px 6px}.qnav,.progress{padding-left:12px;padding-right:12px}.cat{flex:1 1 calc(50% - 8px)}select{min-width:130px}.copy{position:static;margin:4px 0 8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+  /* ===== Practice Lab: account, sessions and results ===== */
+  .loading{padding:34px 20px;text-align:center;color:var(--mute)}
+  .mute{color:var(--mute)}
+  .lead{color:var(--mute);margin:0 0 16px}
+  .hint{font-size:.88rem;color:var(--mute);margin:10px 0 0}
+  .hint a{color:var(--blue);text-decoration:underline}
+  .userbar{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;margin:0 0 12px;font-size:.92rem;color:var(--mute)}
+  .userbar strong{color:var(--ink)}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .tab{font:inherit;font-weight:750;cursor:pointer;border-radius:999px;padding:9px 18px;border:1px solid var(--line);background:#fff;color:var(--navy)}
+  .tab:hover{border-color:var(--blue)}
+  .tab[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .panel.tabbody{padding:24px 22px 28px}
+  .gate{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(16,35,63,.08);padding:30px 26px;max-width:560px;margin:0 auto}
+  .gate h2{font-size:1.6rem;margin:0 0 8px;color:var(--navy)}
+  .gform{display:grid;gap:14px;margin-top:10px}
+  .gform label,.setup label{display:grid;gap:5px;font-weight:700;font-size:.9rem}
+  .gform label.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:.92rem;color:var(--mute)}
+  .gform label.check input{margin-top:4px;accent-color:var(--blue)}
+  input[type=text],input[type=email]{font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+  #g-code{font-size:1.6rem;letter-spacing:.35em;text-align:center;max-width:280px}
+  .devbox{background:#fff7d6;border:1px dashed #d8a800;color:#5c4300;border-radius:10px;padding:10px 14px}
+  .linkbtn[disabled]{opacity:.5;cursor:not-allowed;text-decoration:none}
+  .setup{display:grid;gap:14px;max-width:720px}
+  .setup .row{margin:0}
+  .sesshead{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .bar{height:10px;background:#e4eaf4;border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--green);transition:width .3s}
+  .sesshead+.bar{margin-bottom:20px}
+  .qwrap .meta{margin-bottom:8px}
+  .score{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin:6px 0 20px}
+  .ring{--p:0;width:128px;height:128px;border-radius:50%;background:conic-gradient(var(--green) calc(var(--p)*1%),#e4eaf4 0);display:grid;place-items:center;flex:none}
+  .ring span{width:98px;height:98px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:1.7rem;color:var(--navy)}
+  .score .big{font-size:1.45rem;font-weight:800;color:var(--navy);margin:0}
+  .score .lead{margin:4px 0 0}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 8px}
+  .stat{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfcff}
+  .stat b{display:block;font-size:1.4rem;color:var(--navy);line-height:1.2}
+  .stat span{font-size:.82rem;color:var(--mute);font-weight:600}
+  .stat.s-ok b{color:var(--ok)}.stat.s-warn b{color:var(--warn)}
+  .sub{font-size:1.05rem;margin:22px 0 8px;color:var(--navy)}
+  .hbar{display:grid;grid-template-columns:minmax(120px,200px) 1fr 56px;gap:10px;align-items:center;margin:6px 0;font-size:.92rem}
+  .hbar .hl{font-weight:650}.hbar .hv{text-align:right;color:var(--mute);font-weight:700}
+  .weak,.allq{margin:6px 0 0;padding-left:22px}
+  .weak li,.allq li{margin:6px 0}
+  .weak .tag{margin:0 8px}
+  .tag.warnt{background:var(--warn-bg);color:var(--warn)}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#c3cddd;margin-right:4px}
+  .dot.d-u{background:var(--ok)}.dot.d-r{background:#e08a00}
+  .tablewrap{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:.92rem}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--mute);font-size:.82rem}
+  .pgnote{font-size:.82rem;color:var(--mute);align-self:center;margin-right:6px}
+  .plain-code{background:none;padding:0;color:inherit;font:inherit}
+  .controls{padding:0 0 6px}
+  .qnav{padding:0 0 14px}
+  .qbody{padding:18px 0 0}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:90vw}
+  .toast.show{opacity:1;transform:translateX(-50%)}
+  .about-lab{padding:8px 0 40px}
+  .about-lab h2{font-size:1.5rem;color:var(--navy);margin:0 0 8px}
+  .catlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0 0;padding:0;list-style:none}
+  .catlist li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .catlist b{display:block;color:var(--navy)}
+  .catlist span{font-size:.88rem;color:var(--mute)}
+  @media(max-width:640px){.hbar{grid-template-columns:100px 1fr 46px}.gate{padding:24px 18px}.panel.tabbody{padding:18px 14px 22px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#lab">Skip to the practice lab</a>
+<header class="site">
+  <div class="top-contact"><div class="wrap"><span class="contact-hint">Questions about our software testing courses?</span><a href="tel:+919791032469" aria-label="Call Vijaya Career Ready Technologies">&#9742; +91 97910 32469</a></div></div>
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Vijaya Career Ready Technologies home"><img class="brand-logo" src="/assets/vcrt-logo.jpg" alt="Vijaya Career Ready Technologies logo"></a>
+    <nav class="nav-links" id="site-nav" aria-label="Main navigation">
+      <a href="/#final-year-projects">Final Year Projects</a><a href="/#courses">Courses</a><a href="/#books">Books</a><a class="nav-lab" href="/practice/" aria-current="page">Practice Lab</a><a href="/#projects">Projects</a><a href="/#trainer">Trainer</a><a href="/#why-us">Why Us</a><a href="/#contact">Contact</a>
+    </nav>
+    <a class="btn" href="/#contact">Enquire Now &#8599;</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">&#9776;</button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">&#10003; Practise &bull; Compare &bull; Understand</span>
+    <h1>QA <em>Practice Lab</em></h1>
+    <p>Attempt a question first, then see the expected answer and understand why it works. Practise the skills asked in real QA and automation roles, at your own pace.</p>
+    <ul class="facts" aria-label="Lab summary"><li>700 questions</li><li>7 categories</li><li>Beginner to advanced</li><li>Summary after every session</li></ul>
+  </div>
+</section>
+
+<section class="lab" id="lab" aria-label="Practice lab">
+  <div class="wrap">
+    <div id="app"><p class="loading">Loading the lab...</p></div>
+  </div>
+</section>
+
+<section class="about-lab" aria-labelledby="what-h">
+  <div class="wrap">
+    <h2 id="what-h">What you can practise</h2>
+    <p class="lead">Sign in with your email to practise questions in seven areas. Each question has an expected answer and an explanation, and every practice session ends with a summary of your score and what to revisit.</p>
+    <ul class="catlist"><li><b>Selenium C#</b><span>Locators, waits, dropdowns, POM &middot; 100 questions</span></li><li><b>Playwright Python</b><span>Fixtures, assertions, POM &middot; 100 questions</span></li><li><b>API testing</b><span>GET, POST, PUT, DELETE &middot; 100 questions</span></li><li><b>SQL</b><span>Joins, subqueries, queries &middot; 100 questions</span></li><li><b>Automation framework</b><span>Design and debugging &middot; 100 questions</span></li><li><b>Manual testing</b><span>Test cases, defect reports &middot; 100 questions</span></li><li><b>AI testing</b><span>AI-assisted test generation &middot; 100 questions</span></li></ul>
+  </div>
+</section>
+
+<section class="note">
+  <div class="wrap">
+    <div class="callout">
+      <div>
+        <h2>Want guided practice with a trainer?</h2>
+        <p>Learn Selenium with C#, Playwright with Python, API automation and frameworks with live guidance and projects.</p>
+      </div>
+      <div class="btns">
+        <a class="btn" href="/#courses">View courses</a>
+        <a class="btn ghost" href="/#contact">Enquire now</a>
+      </div>
+    </div>
+    <p class="fine">This is a self-check lab. Answers are not graded automatically and code is not executed. Your progress and session results are saved to your account. The sample code uses example websites and APIs.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div><strong>Vijaya Career Ready Technologies</strong><br>Practical software testing &amp; test automation training.<br><a href="/">Back to the main website</a> &middot; <a href="/privacy/">Privacy</a></div>
+    <div>&copy; <span id="year"></span> Vijaya Career Ready Technologies. All rights reserved.</div>
+  </div>
+</footer>
+<a class="whatsapp" href="https://wa.me/919791032469" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">WhatsApp &#8599;</a>
+
+<noscript><div class="wrap"><p class="msg bad">The practice lab needs JavaScript. Please enable it in your browser.</p></div></noscript>
+<script src="catalog.js"></script>
+<script src="lab.js" defer></script>
+<script>
+(function(){
+  var y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();
+  var nav=document.getElementById('site-nav'),tg=document.querySelector('.nav-toggle');
+  if(!nav||!tg)return;
+  function setOpen(o){nav.classList.toggle('open',o);tg.setAttribute('aria-expanded',String(o));tg.setAttribute('aria-label',o?'Close menu':'Open menu');tg.innerHTML=o?'&#10005;':'&#9776;';}
+  tg.addEventListener('click',function(){setOpen(!nav.classList.contains('open'));});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
+  window.addEventListener('resize',function(){if(window.innerWidth>1180)setOpen(false);});
+})();
+</script>
+</body>
+</html>

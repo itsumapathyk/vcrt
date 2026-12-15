@@ -1,0 +1,21 @@
+# Cloudflare Pages project settings for the VCRT website + QA Practice Lab
+name = "vcrt"
+pages_build_output_dir = "public"
+compatibility_date = "2025-01-01"
+
+# The learner database (free D1 plan). Replace the id after running:  npx wrangler d1 create vcrt-lab
+[[d1_databases]]
+binding = "vcrt_lab"
+database_name = "vcrt-lab"
+database_id = "8e9e628d-ca80-4c97-ba7f-5dbd23cea54c"
+
+# ------------------------------------------------------------------
+# Sign-in email mode (see README-SETUP.txt):
+#   "none"    = launch mode. Learners register with an email but the address is NOT verified.
+#   "resend"  = real email codes through Resend  (needs MAIL_FROM_EMAIL and the EMAIL_API_KEY secret)
+#   "brevo"   = real email codes through Brevo   (needs MAIL_FROM_EMAIL and the EMAIL_API_KEY secret)
+# Secrets (SESSION_SECRET, ADMIN_KEY, EMAIL_API_KEY) are NOT stored here. Set them with wrangler.
+[vars]
+EMAIL_PROVIDER = "none"
+# MAIL_FROM_EMAIL = "noreply@your-domain.example"
+# MAIL_FROM_NAME = "Vijaya Career Ready Technologies"

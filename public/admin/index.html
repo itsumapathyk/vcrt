@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Practice Lab users | VCRT admin</title>
+<style>
+body{margin:0;font:15px/1.6 "Segoe UI",system-ui,Arial,sans-serif;color:#182235;background:#f6f8fc}
+header{background:#10233f;color:#fff;padding:14px 20px;font-weight:800}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+h1{margin:0 0 6px;color:#10233f;font-size:1.6rem}
+.card{background:#fff;border:1px solid #e4e9f2;border-radius:14px;padding:18px 20px;margin:16px 0}
+input{font:inherit;padding:10px 12px;border:1px solid #cbd5e5;border-radius:10px;min-width:260px}
+button{font:inherit;font-weight:700;border:2px solid #2457d6;background:#2457d6;color:#fff;border-radius:10px;padding:9px 16px;cursor:pointer;margin:4px 6px 4px 0}
+button.alt{background:#fff;color:#2457d6}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e4e9f2;white-space:nowrap}
+th{color:#5b6a82;font-size:.8rem}
+.wrap{overflow-x:auto}
+.msg{color:#b3261e;font-weight:600}.ok{color:#157347;font-weight:600}
+.note{color:#5b6a82;font-size:.88rem}
+</style>
+</head>
+<body>
+<header>VCRT admin: Practice Lab users</header>
+<main>
+<h1>Registered users</h1>
+<p class="note">Enter your admin key (the ADMIN_KEY secret you set on the server). It is kept only in this browser tab.</p>
+<div class="card">
+  <input id="key" type="password" placeholder="Admin key" autocomplete="off">
+  <button id="load" type="button">Show users</button>
+  <button id="csv" type="button" class="alt">Download CSV</button>
+  <p id="status" class="note"></p>
+</div>
+<div class="card wrap"><table id="tbl" hidden><thead><tr><th>Email</th><th>Name</th><th>Updates OK</th><th>Verified</th><th>Joined</th><th>Last sign-in</th><th>Sign-ins</th><th>Understood</th><th>Sessions</th></tr></thead><tbody></tbody></table></div>
+</main>
+<script>
+(function(){
+  var key=document.getElementById('key'),st=document.getElementById('status'),tbl=document.getElementById('tbl');
+  try{key.value=sessionStorage.getItem('vcrt-admin')||'';}catch(e){}
+  function fmt(t){return new Date(t).toLocaleString();}
+  async function call(q){var r=await fetch('/api/admin/users'+q,{headers:{'x-admin-key':key.value}});return r;}
+  document.getElementById('load').addEventListener('click',async function(){
+    st.className='note';st.textContent='Loading...';
+    var r=await call('');var j={};try{j=await r.json();}catch(e){}
+    if(!r.ok){st.className='msg';st.textContent=j.error||'Could not load users.';tbl.hidden=true;return;}
+    try{sessionStorage.setItem('vcrt-admin',key.value);}catch(e){}
+    var tb=tbl.querySelector('tbody');tb.textContent='';
+    j.users.forEach(function(u){var tr=document.createElement('tr');
+      [u.email,u.name,u.marketing?'Yes':'No',u.verified?'Yes':'No (instant mode)',fmt(u.created_at),fmt(u.last_login),u.login_count,u.understood,u.sessions].forEach(function(v){var td=document.createElement('td');td.textContent=v;tr.appendChild(td);});tb.appendChild(tr);});
+    tbl.hidden=false;st.className='ok';st.textContent=j.count+' registered user'+(j.count===1?'':'s')+'.';
+  });
+  document.getElementById('csv').addEventListener('click',async function(){
+    var r=await call('?format=csv');if(!r.ok){st.className='msg';st.textContent='Could not download. Check the admin key.';return;}
+    var b=await r.blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='vcrt-practice-lab-users.csv';document.body.appendChild(a);a.click();a.remove();
+  });
+})();
+</script>
+</body>
+</html>
