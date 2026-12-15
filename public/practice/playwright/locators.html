@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Locator Practice | VCRT Practice Lab</title><link rel="stylesheet" href="../../assets/playwright-lab/styles.css"><link rel="stylesheet" href="../../assets/playwright-lab/demo.css">
+</head><body>
+<header class="site-header"><a class="brand" href="../../playwright-practice.html"><span class="brand-mark">V<span>✓</span></span><span><strong>VCRT</strong><small>PLAYWRIGHT PRACTICE LAB</small></span></a><nav class="top-nav"><a href="../../playwright-practice.html#practice">Practice Library</a><a class="nav-cta" href="https://vcrt.pages.dev" target="_blank" rel="noopener">VCRT Home ↗</a></nav></header>
+<main class="demo-wrap"><div class="demo-breadcrumb"><a href="../../playwright-practice.html">Practice Lab</a> / Locator Practice</div>
+<div class="demo-head"><div><div class="eyebrow">INTERACTIVE DEMO PAGE</div><h1>Locator Practice</h1><p>An interactive locator playground with labels, placeholders, roles, repeated elements, hidden content and a stable test ID.</p></div><span class="demo-tag">Beginner</span></div>
+<div class="demo-layout"><div>
+<section class="demo-card"><h2>Locator playground</h2><p>Use the visible controls below to practise role, label, placeholder, text, CSS and test-id locators.</p>
+<div class="demo-form"><div class="demo-field"><label for="locator-name">Full name</label><input id="locator-name" placeholder="Enter your name"></div>
+<div class="demo-field"><label for="locator-email">Email address</label><input id="locator-email" type="email" placeholder="name@example.com"></div>
+<div class="demo-field"><label for="locator-city">City</label><input id="locator-city" value="Kumbakonam"></div>
+<div class="demo-field"><label for="locator-role">Role</label><select id="locator-role"><option>Choose a role</option><option>QA Engineer</option><option>Automation Tester</option><option>Test Architect</option></select></div></div>
+<div class="demo-actions"><button class="demo-btn" id="locator-submit" data-testid="locator-submit">Submit details</button><button class="demo-btn light" id="toggle-hidden">Toggle hidden element</button></div>
+<p id="locator-result" role="status" class="demo-message">Waiting for input.</p><p id="hidden-example" hidden>Hidden sample text for visibility assertions.</p></section>
+<section class="demo-card"><h2>Repeated elements</h2><p>These repeated buttons help practise locating a specific match.</p><div class="demo-actions"><button class="demo-btn light">Select item</button><button class="demo-btn light">Select item</button><button class="demo-btn light">Select item</button></div></section>
+<script>
+document.getElementById('locator-submit').addEventListener('click',()=>{const n=document.getElementById('locator-name').value;document.getElementById('locator-result').textContent=n?'Submitted for '+n:'Please enter your name.';});
+document.getElementById('toggle-hidden').addEventListener('click',()=>{const e=document.getElementById('hidden-example');e.hidden=!e.hidden;});
+</script></div><aside><section class="demo-card"><h2>Practice Tasks</h2><div class="demo-task"><strong>1. Locate by label</strong><span>Fill the Full name field using its label.</span></div><div class="demo-task"><strong>2. Locate by placeholder</strong><span>Fill the email field using its placeholder.</span></div><div class="demo-task"><strong>3. Use a test ID</strong><span>Click the Submit details button using locator by test ID.</span></div><div class="demo-task"><strong>4. Assert visibility</strong><span>Toggle and verify the hidden sample text.</span></div></section><section class="demo-card"><h2>Automation tip</h2><p>Prefer user-facing locators such as <strong>get_by_role()</strong>, <strong>get_by_label()</strong> and <strong>get_by_text()</strong>. Use stable test IDs when a suitable accessible locator is not available.</p><a class="demo-back" href="../../playwright-practice.html#practice">← Back to all scenarios</a></section></aside></div></main>
+<footer><div class="footer-brand">VCRT <span>— Vijaya Career Ready Technologies</span></div><p>Test Automation with Selenium &amp; C# · Playwright &amp; Python</p><small>Playwright Practice Lab · Learning resource</small></footer>
+</body></html>

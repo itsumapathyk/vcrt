@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VCRT Playwright Automation Practice Lab — interactive practice scenarios for Playwright with Python.">
+  <title>Playwright Practice Lab | VCRT</title>
+  <link rel="stylesheet" href="assets/playwright-lab/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="VCRT Playwright Practice Lab home">
+      <span class="brand-mark">V<span>✓</span></span>
+      <span><strong>VCRT</strong><small>PLAYWRIGHT PRACTICE LAB</small></span>
+    </a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="#practice">Practice Library</a>
+      <a href="#how-it-works">How It Works</a>
+      <a class="nav-cta" href="https://vcrt.pages.dev" target="_blank" rel="noopener">VCRT Home ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> FREE HANDS-ON LEARNING RESOURCE</div>
+        <h1>Learn Playwright by<br><span>Practising on Real UI Pages.</span></h1>
+        <p class="hero-intro">Explore interactive web elements, solve practical automation tasks, and build job-ready skills with Playwright and Python.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#practice">Explore Practice Scenarios</a>
+          <a class="button secondary" href="#how-it-works">How to use the lab</a>
+        </div>
+        <div class="hero-note">Designed for beginners, QA professionals and automation engineers.</div>
+      </div>
+      <div class="hero-panel" aria-label="Practice lab highlights">
+        <div class="panel-top"><span class="panel-dot"></span><span class="panel-dot"></span><span class="panel-dot"></span><span class="panel-label">practice_lab.py</span></div>
+        <div class="code-line"><span class="code-muted">01</span> <span class="code-purple">from</span> playwright.sync_api <span class="code-purple">import</span> expect</div>
+        <div class="code-line"><span class="code-muted">02</span> </div>
+        <div class="code-line"><span class="code-muted">03</span> page.goto(<span class="code-green">"/practice/login"</span>)</div>
+        <div class="code-line"><span class="code-muted">04</span> page.get_by_label(<span class="code-green">"Email"</span>).fill(</div>
+        <div class="code-line"><span class="code-muted">05</span> &nbsp;&nbsp;<span class="code-green">"learner@example.com"</span>)</div>
+        <div class="code-line"><span class="code-muted">06</span> page.get_by_role(<span class="code-green">"button"</span>,</div>
+        <div class="code-line"><span class="code-muted">07</span> &nbsp;&nbsp;name=<span class="code-green">"Sign in"</span>).click()</div>
+        <div class="code-status"><span>●</span> Ready to practise</div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Practice library overview">
+      <div><strong id="scenario-count">30</strong><span>Practice scenarios</span></div>
+      <div><strong>6</strong><span>Learning categories</span></div>
+      <div><strong>3</strong><span>Difficulty levels</span></div>
+      <div><strong>100%</strong><span>Self-paced learning</span></div>
+    </section>
+
+    <section class="practice-section" id="practice">
+      <div class="section-heading">
+        <div><div class="eyebrow">PRACTICE LIBRARY</div><h2>Choose a skill. Start practising.</h2>
+        <p>Each scenario will link to an interactive demo page and a set of hands-on automation tasks.</p></div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search scenarios, skills or UI pages..." aria-label="Search practice scenarios"></label>
+        <div class="filters" role="group" aria-label="Filter by difficulty">
+          <button class="filter active" data-level="All">All levels</button>
+          <button class="filter" data-level="Beginner">Beginner</button>
+          <button class="filter" data-level="Intermediate">Intermediate</button>
+          <button class="filter" data-level="Advanced">Advanced</button>
+        </div>
+      </div>
+
+      <div id="category-list" class="category-list"></div>
+      <p id="empty-state" class="empty-state" hidden>No matching scenarios. Try a different search or difficulty.</p>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div class="eyebrow">YOUR LEARNING WORKFLOW</div>
+      <h2>From UI exploration to automation confidence.</h2>
+      <div class="steps">
+        <article><span>01</span><h3>Open a demo page</h3><p>Explore the controls and understand the expected behaviour of the application.</p></article>
+        <article><span>02</span><h3>Write your test</h3><p>Automate the scenario using Playwright with Python. Try different locator strategies.</p></article>
+        <article><span>03</span><h3>Validate the result</h3><p>Use assertions, inspect failures and improve your test for reliability.</p></article>
+      </div>
+      <div class="callout"><div><strong>Built for practical QA learning.</strong><p>New demo pages, challenges and worked solutions will be added in stages.</p></div><a href="https://vcrt.pages.dev" target="_blank" rel="noopener">Explore VCRT training ↗</a></div>
+    </section>
+  </main>
+
+  <footer><div class="footer-brand">VCRT <span>— Vijaya Career Ready Technologies</span></div><p>Test Automation with Selenium &amp; C# · Playwright &amp; Python</p><small>Playwright Practice Lab · Learning resource</small></footer>
+  <script src="assets/playwright-lab/app.js"></script>
+</body>
+</html>
