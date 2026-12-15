@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A safe, interactive sample application for demonstrating browser automation with Playwright and Python.">
+  <title>Playwright Demo Lab | Vijaya Career Ready Technologies</title>
+  <style>
+    :root{--navy:#10233f;--blue:#2457d6;--green:#24a56a;--ink:#182235;--muted:#637087;--paper:#f6f8fc;--line:#e4e9f2;--white:#fff;--ok:#137849;--error:#a92d3a;--shadow:0 18px 48px rgba(16,35,63,.10)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}a{color:inherit}.wrap{width:min(1080px,calc(100% - 36px));margin:auto}
+    header{background:#fff;border-bottom:1px solid var(--line)}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:68px}.brand{color:var(--navy);font-weight:800;text-decoration:none}.brand span{color:var(--blue)}.back{color:var(--blue);font-weight:700;text-decoration:none}.back:hover{text-decoration:underline}
+    main{padding:38px 0 64px}.hero{background:linear-gradient(130deg,#10233f,#1e4380);color:#fff;border-radius:20px;padding:clamp(26px,5vw,50px);box-shadow:var(--shadow)}.eyebrow{display:inline-flex;border:1px solid #ffffff55;background:#ffffff16;padding:5px 11px;border-radius:30px;font-size:.8rem;font-weight:750;letter-spacing:.04em;text-transform:uppercase}.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:18px 0 12px}.hero p{max-width:720px;color:#e2eaff;margin:0;font-size:1.08rem}.safe-note{margin-top:20px;padding:12px 15px;border-radius:10px;background:#fff;color:var(--navy);font-size:.92rem;font-weight:650;max-width:760px}
+    .section{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,30px);box-shadow:0 8px 24px rgba(16,35,63,.05)}.section h2{margin:0 0 6px;color:var(--navy);font-size:1.5rem}.intro{margin:0 0 20px;color:var(--muted)}.filters{display:grid;grid-template-columns:minmax(220px,1fr) minmax(180px,250px);gap:12px;margin:18px 0}.field{display:grid;gap:6px}.field label{font-weight:700;font-size:.93rem}.field input,.field select{width:100%;min-height:46px;padding:10px 12px;font:inherit;border:1px solid #bfcada;border-radius:9px;background:#fff;color:var(--ink)}.field input:focus,.field select:focus,button:focus-visible,a:focus-visible{outline:3px solid #8bb1ff;outline-offset:2px}
+    .course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.course{display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);border-radius:13px;padding:18px;background:#fff;min-height:220px}.course[hidden]{display:none}.tag{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:#176442;background:#e5f7ed;border-radius:20px;padding:4px 9px;font-weight:800}.course h3{margin:12px 0 5px;color:var(--navy);font-size:1.12rem}.course p{margin:0 0 14px;color:var(--muted);font-size:.93rem}.course .choose{margin-top:auto}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:10px 16px;border:0;border-radius:9px;background:var(--blue);color:white;font:inherit;font-weight:750;cursor:pointer;text-decoration:none}.btn:hover{background:#1947ba}.btn.secondary{background:#eaf0fb;color:var(--navy)}.btn.secondary:hover{background:#dce7f9}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field.full{grid-column:1/-1}.hint{font-size:.82rem;color:var(--muted);margin:0}.status{margin-top:14px;padding:12px 14px;border-radius:9px;background:#eef3fa;color:var(--navy);min-height:48px}.status.success{background:#e7f7ee;color:var(--ok)}.status.error{background:#fff0f1;color:var(--error)}.status:empty{display:none}.summary{margin-top:14px;padding:16px;border:1px solid #b7e4c9;border-radius:12px;background:#f2fbf5}.summary[hidden]{display:none}.summary h3{margin:0 0 8px;color:var(--ok)}.summary p{margin:4px 0}.footnote{color:var(--muted);font-size:.84rem;margin:18px 0 0}.footer{padding:20px 0;background:var(--navy);color:#e2eaff;font-size:.9rem}.footer a{color:#fff}
+    @media(max-width:760px){.course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.filters,.course-grid,.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.top{min-height:62px}.hero{border-radius:14px}.section{border-radius:13px}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap top"><a class="brand" href="index.html" aria-label="Vijaya Career Ready Technologies home">Vijaya <span>Career Ready Technologies</span></a><a class="back" href="index.html">← Back to main website</a></div></header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <span class="eyebrow">Interactive sample application</span>
+      <h1 id="page-title">Playwright Demo Lab</h1>
+      <p>Explore a small course catalogue, filter results, and complete a mock training enquiry. This page is designed to demonstrate reliable browser tests with Playwright and Python.</p>
+      <div class="safe-note">Demo mode: no account, payment, email, or backend service is used. Form entries stay in this browser session and are not sent anywhere.</div>
+    </section>
+
+    <section class="section" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">Find a sample course</h2>
+      <p class="intro">Search by name or choose a topic. Select a course to carry it into the mock enquiry form.</p>
+      <div class="filters">
+        <div class="field"><label for="course-search">Search courses</label><input id="course-search" type="search" placeholder="Try “Python” or “API”" autocomplete="off"></div>
+        <div class="field"><label for="topic-filter">Filter by topic</label><select id="topic-filter"><option value="all">All topics</option><option value="automation">Automation</option><option value="api">API testing</option><option value="quality">Quality engineering</option></select></div>
+      </div>
+      <p id="course-count" class="intro" role="status" aria-live="polite">Showing 4 courses</p>
+      <div class="course-grid" id="course-list">
+        <article class="course" data-topic="automation" data-name="playwright with python"><span class="tag">Automation</span><h3>Playwright with Python</h3><p>Browser automation, fixtures, assertions, and practical test design.</p><button class="btn choose" type="button" data-course="Playwright with Python">Choose this course</button></article>
+        <article class="course" data-topic="automation" data-name="selenium with python"><span class="tag">Automation</span><h3>Selenium with Python</h3><p>WebDriver fundamentals, locators, waits, and maintainable UI tests.</p><button class="btn choose" type="button" data-course="Selenium with Python">Choose this course</button></article>
+        <article class="course" data-topic="api" data-name="api testing fundamentals"><span class="tag">API testing</span><h3>API Testing Fundamentals</h3><p>Requests, responses, status codes, and clear API assertions.</p><button class="btn choose" type="button" data-course="API Testing Fundamentals">Choose this course</button></article>
+        <article class="course" data-topic="quality" data-name="test automation foundations"><span class="tag">Quality engineering</span><h3>Test Automation Foundations</h3><p>Test design, risk-based coverage, and a practical automation strategy.</p><button class="btn choose" type="button" data-course="Test Automation Foundations">Choose this course</button></article>
+      </div>
+      <p id="no-courses" class="status" hidden>No courses match those filters. Try a different search.</p>
+    </section>
+
+    <section class="section" id="enquiry" aria-labelledby="enquiry-title">
+      <h2 id="enquiry-title">Mock training enquiry</h2>
+      <p class="intro">Use sample details during the demo. Submitting displays a local confirmation only.</p>
+      <form id="enquiry-form" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="learner-name">Name</label><input id="learner-name" name="name" type="text" required minlength="2" autocomplete="off" placeholder="e.g. Alex Morgan"></div>
+          <div class="field"><label for="learner-email">Email address</label><input id="learner-email" name="email" type="email" required autocomplete="off" placeholder="alex@example.test"></div>
+          <div class="field"><label for="enquiry-course">Course</label><select id="enquiry-course" name="course" required><option value="">Choose a course</option><option value="Playwright with Python">Playwright with Python</option><option value="Selenium with Python">Selenium with Python</option><option value="API Testing Fundamentals">API Testing Fundamentals</option><option value="Test Automation Foundations">Test Automation Foundations</option></select></div>
+          <div class="field"><label for="learning-mode">Preferred learning mode</label><select id="learning-mode" name="mode" required><option value="">Choose a mode</option><option value="Online instructor-led">Online instructor-led</option><option value="Classroom">Classroom</option><option value="Self-paced">Self-paced</option></select></div>
+          <div class="field full"><p class="hint">All fields are required. This form is a mock interaction for browser automation practice.</p></div>
+        </div>
+        <div class="actions"><button class="btn" type="submit">Submit demo enquiry</button><button class="btn secondary" id="reset-demo" type="reset">Reset demo</button></div>
+      </form>
+      <div class="status" id="form-status" role="status" aria-live="polite"></div>
+      <div class="summary" id="confirmation" role="region" aria-label="Demo enquiry confirmation" hidden><h3>Demo enquiry received</h3><p id="confirmation-message"></p><p><strong>Reference:</strong> <span id="reference-code">DEMO-2048</span></p><p class="hint">This confirmation was generated in the browser. Nothing was transmitted.</p></div>
+      <p class="footnote">Suggested demo flow: search → filter → choose a course → verify required-field validation → submit sample data → assert the confirmation → reset.</p>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap">Vijaya Career Ready Technologies · <a href="index.html">Main website</a> · Playwright and Python demonstration page</div></footer>
+  <script>
+    (()=>{
+      const search=document.querySelector('#course-search');
+      const topic=document.querySelector('#topic-filter');
+      const cards=[...document.querySelectorAll('.course')];
+      const count=document.querySelector('#course-count');
+      const empty=document.querySelector('#no-courses');
+      const form=document.querySelector('#enquiry-form');
+      const status=document.querySelector('#form-status');
+      const confirmation=document.querySelector('#confirmation');
+      function filterCourses(){
+        const query=search.value.trim().toLowerCase();
+        const selected=topic.value;
+        let visible=0;
+        for(const card of cards){
+          const matchText=card.dataset.name.includes(query);
+          const matchTopic=selected==='all'||card.dataset.topic===selected;
+          const show=matchText&&matchTopic;
+          card.hidden=!show;
+          if(show)visible++;
+        }
+        count.textContent=`Showing ${visible} course${visible===1?'':'s'}`;
+        empty.hidden=visible!==0;
+      }
+      search.addEventListener('input',filterCourses);
+      topic.addEventListener('change',filterCourses);
+      document.querySelectorAll('.choose').forEach(button=>button.addEventListener('click',()=>{
+        const courseSelect=document.querySelector('#enquiry-course');
+        const courseOption=[...courseSelect.options].find(option=>option.textContent.trim()===button.dataset.course);
+        if(courseOption)courseSelect.value=courseOption.value;
+        document.querySelector('#enquiry').scrollIntoView({behavior:'smooth',block:'start'});
+        status.textContent=`${button.dataset.course} selected.`;
+        status.className='status';
+      }));
+      form.addEventListener('submit',event=>{
+        event.preventDefault();
+        confirmation.hidden=true;
+        if(!form.reportValidity()){
+          status.textContent='Please complete the required fields with a valid email address.';
+          status.className='status error';
+          return;
+        }
+        const data=new FormData(form);
+        document.querySelector('#confirmation-message').textContent=`Thanks, ${data.get('name')}. Your interest in ${data.get('course')} (${data.get('mode')}) has been recorded for this demo.`;
+        status.textContent='';
+        status.className='status';
+        confirmation.hidden=false;
+      });
+      form.addEventListener('reset',()=>{
+        confirmation.hidden=true;
+        status.textContent='Demo has been reset.';
+        status.className='status';
+      });
+    })();
+  </script>
+</body>
+</html>
