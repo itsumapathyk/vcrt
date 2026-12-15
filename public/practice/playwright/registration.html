@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Form | VCRT Practice Lab</title><link rel="stylesheet" href="../../assets/playwright-lab/styles.css"><link rel="stylesheet" href="../../assets/playwright-lab/demo.css">
+</head><body>
+<header class="site-header"><a class="brand" href="../../playwright-practice.html"><span class="brand-mark">V<span>✓</span></span><span><strong>VCRT</strong><small>PLAYWRIGHT PRACTICE LAB</small></span></a><nav class="top-nav"><a href="../../playwright-practice.html#practice">Practice Library</a><a class="nav-cta" href="https://vcrt.pages.dev" target="_blank" rel="noopener">VCRT Home ↗</a></nav></header>
+<main class="demo-wrap"><div class="demo-breadcrumb"><a href="../../playwright-practice.html">Practice Lab</a> / Registration Form</div>
+<div class="demo-head"><div><div class="eyebrow">INTERACTIVE DEMO PAGE</div><h1>Registration Form</h1><p>Practise text inputs, email and date fields, radio buttons, checkboxes, dropdowns, required fields and form submission.</p></div><span class="demo-tag">Beginner</span></div>
+<div class="demo-layout"><div>
+<section class="demo-card"><h2>Create your learner account</h2><form id="registration-form"><div class="demo-form">
+<div class="demo-field"><label for="first-name">First name</label><input id="first-name" name="firstName" placeholder="First name" required></div>
+<div class="demo-field"><label for="last-name">Last name</label><input id="last-name" name="lastName" placeholder="Last name" required></div>
+<div class="demo-field"><label for="reg-email">Email</label><input id="reg-email" type="email" placeholder="you@example.com" required></div>
+<div class="demo-field"><label for="phone">Phone number</label><input id="phone" type="tel" placeholder="10-digit mobile number"></div>
+<div class="demo-field"><label for="reg-password">Password</label><input id="reg-password" type="password" minlength="8" required></div>
+<div class="demo-field"><label for="dob">Date of birth</label><input id="dob" type="date"></div>
+<div class="demo-field full"><span class="demo-label">Learning track</span><div class="demo-list"><label><input type="radio" name="track" value="Playwright Python"> Playwright with Python</label><label><input type="radio" name="track" value="Selenium CSharp"> Selenium with C#</label><label><input type="radio" name="track" value="API Testing"> API Testing</label></div></div>
+<div class="demo-field full"><label for="experience">Experience level</label><select id="experience"><option value="">Select experience</option><option>Fresher</option><option>0–2 years</option><option>3–5 years</option><option>5+ years</option></select></div>
+<div class="demo-field full"><span class="demo-label">Interests</span><div class="demo-list"><label><input type="checkbox" name="interest" value="UI Automation"> UI Automation</label><label><input type="checkbox" name="interest" value="API Testing"> API Testing</label><label><input type="checkbox" name="interest" value="AI Testing"> AI Testing</label></div></div>
+<div class="demo-field full"><label><input type="checkbox" id="terms" required> I agree to the demo terms</label></div></div>
+<div class="demo-actions"><button class="demo-btn green" type="submit">Create account</button><button class="demo-btn light" type="reset">Reset form</button></div></form>
+<div id="registration-result" class="demo-message" role="status" aria-live="polite">Complete the form and submit.</div></section>
+<script>
+document.getElementById('registration-form').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('first-name').value;document.getElementById('registration-result').textContent='Registration submitted successfully for '+name+'.';});
+</script></div><aside><section class="demo-card"><h2>Practice Tasks</h2><div class="demo-task"><strong>1. Fill mandatory fields</strong><span>Complete first name, last name, email and password.</span></div><div class="demo-task"><strong>2. Select a learning track</strong><span>Choose one radio option and assert it is checked.</span></div><div class="demo-task"><strong>3. Select interests</strong><span>Check one or more interest checkboxes.</span></div><div class="demo-task"><strong>4. Submit the form</strong><span>Submit and verify the success message.</span></div></section><section class="demo-card"><h2>Automation tip</h2><p>Prefer user-facing locators such as <strong>get_by_role()</strong>, <strong>get_by_label()</strong> and <strong>get_by_text()</strong>. Use stable test IDs when a suitable accessible locator is not available.</p><a class="demo-back" href="../../playwright-practice.html#practice">← Back to all scenarios</a></section></aside></div></main>
+<footer><div class="footer-brand">VCRT <span>— Vijaya Career Ready Technologies</span></div><p>Test Automation with Selenium &amp; C# · Playwright &amp; Python</p><small>Playwright Practice Lab · Learning resource</small></footer>
+</body></html>

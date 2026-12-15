@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Demo | VCRT Practice Lab</title><link rel="stylesheet" href="../../assets/playwright-lab/styles.css"><link rel="stylesheet" href="../../assets/playwright-lab/demo.css">
+</head><body>
+<header class="site-header"><a class="brand" href="../../playwright-practice.html"><span class="brand-mark">V<span>✓</span></span><span><strong>VCRT</strong><small>PLAYWRIGHT PRACTICE LAB</small></span></a><nav class="top-nav"><a href="../../playwright-practice.html#practice">Practice Library</a><a class="nav-cta" href="https://vcrt.pages.dev" target="_blank" rel="noopener">VCRT Home ↗</a></nav></header>
+<main class="demo-wrap"><div class="demo-breadcrumb"><a href="../../playwright-practice.html">Practice Lab</a> / Login Demo</div>
+<div class="demo-head"><div><div class="eyebrow">INTERACTIVE DEMO PAGE</div><h1>Login Demo</h1><p>Test positive and negative login scenarios using a local demo form. No real account or backend is involved.</p></div><span class="demo-tag">Beginner</span></div>
+<div class="demo-layout"><div>
+<section class="demo-card"><h2>Sign in to your account</h2><p>Use the sample credentials shown below to test both successful and unsuccessful login paths.</p>
+<form id="login-form"><div class="demo-form"><div class="demo-field full"><label for="login-email">Email</label><input id="login-email" name="email" type="email" placeholder="learner@vcrt.demo" autocomplete="username" required></div>
+<div class="demo-field full"><label for="login-password">Password</label><input id="login-password" name="password" type="password" placeholder="Enter password" autocomplete="current-password" required></div></div>
+<div class="demo-list"><label><input type="checkbox" id="remember-me"> Remember me</label></div><button class="demo-btn green" type="submit">Sign in</button></form>
+<div id="login-result" class="demo-message" role="status" aria-live="polite">Enter the sample credentials to continue.</div>
+<p><strong>Demo credentials:</strong> learner@vcrt.demo / Playwright123</p></section>
+<script>
+document.getElementById('login-form').addEventListener('submit',e=>{e.preventDefault();const email=document.getElementById('login-email').value;const pass=document.getElementById('login-password').value;const box=document.getElementById('login-result');if(email==='learner@vcrt.demo'&&pass==='Playwright123'){box.className='demo-message';box.textContent='Login successful. Welcome, VCRT learner!';}else{box.className='demo-message error';box.textContent='Invalid email or password. Please try again.';}});
+</script></div><aside><section class="demo-card"><h2>Practice Tasks</h2><div class="demo-task"><strong>1. Valid login</strong><span>Use learner@vcrt.demo and Playwright123; assert the success message.</span></div><div class="demo-task"><strong>2. Invalid login</strong><span>Enter incorrect credentials and assert the error message.</span></div><div class="demo-task"><strong>3. Remember me</strong><span>Select the checkbox and assert it is checked.</span></div></section><section class="demo-card"><h2>Automation tip</h2><p>Prefer user-facing locators such as <strong>get_by_role()</strong>, <strong>get_by_label()</strong> and <strong>get_by_text()</strong>. Use stable test IDs when a suitable accessible locator is not available.</p><a class="demo-back" href="../../playwright-practice.html#practice">← Back to all scenarios</a></section></aside></div></main>
+<footer><div class="footer-brand">VCRT <span>— Vijaya Career Ready Technologies</span></div><p>Test Automation with Selenium &amp; C# · Playwright &amp; Python</p><small>Playwright Practice Lab · Learning resource</small></footer>
+</body></html>
