@@ -1,0 +1,45 @@
+VCRT QA PRACTICE LAB (WITH SIGN-IN) - LOCAL TEST CHECKLIST
+==========================================================
+Start: double-click START-TEST-SERVER.bat  ->  http://localhost:8788/practice/
+(local test mode shows the 6-digit code on the screen, in a yellow box)
+
+ACCESS AND REGISTRATION
+[ ] Signed out, the lab shows only the sign-in card, a description and the category list (no questions)
+[ ] Enter a wrong email like "abc": you get a clear message
+[ ] Register with a real-looking email and a name: the code step appears and the yellow box shows the code
+[ ] A wrong code shows an error; the right code opens the lab
+[ ] "Send a new code" works after the 30 second wait
+[ ] Reload the page: you are still signed in. "Sign out" returns you to the sign-in card
+[ ] Sign in again with the same email: your earlier progress is still there
+[ ] http://localhost:8788/api/questions in a new signed-out window shows an error, not questions
+[ ] http://localhost:8788/functions/_data/questions.js and /wrangler.toml show "Page not found"
+
+PRACTICE SESSION AND SUMMARY
+[ ] "Practice session" tab: choose a category, level, number of questions and focus, then start
+[ ] Answer multiple-choice questions: right and wrong feedback and the explanation appear
+[ ] Written and code questions: try an empty reveal (hint appears), then reveal, tick key points, and mark understood or revisit
+[ ] "Skip this question" works; "Next question" appears after answering; the last button says "Finish and see summary"
+[ ] SUMMARY: percentage ring, counts (understood / to revisit / skipped), multiple-choice score, time, level and category bars
+[ ] The summary lists the questions to revisit; clicking one opens it in Browse
+[ ] "Practise the N to revisit" starts a new session with only those questions
+[ ] "Saved to your results." appears under the score
+
+BROWSE AND RESULTS
+[ ] Browse: all 8 category buttons (All + 7) show 100 questions each (700 under All, shown 50 per page)
+[ ] Level and status filters, Random question, previous and next all work
+[ ] My results: totals, progress by category and the recent sessions table
+[ ] Reload: results and colours of the question numbers are kept
+[ ] Reset my question progress clears the marks
+
+ADMIN
+[ ] http://localhost:8788/admin/ with key local-admin-key-12345 lists your test users; Download CSV works
+[ ] A wrong key shows an error
+
+LAYOUT
+[ ] Phone view (F12 then Ctrl+Shift+M): no sideways scrolling on the gate, session, summary and results
+[ ] Keyboard only: you can register, answer one question and see the summary
+
+CONTENT (for the trainer)
+[ ] Read review\QUESTIONS-FOR-REVIEW.md and note anything that is wrong, unclear or not how you teach it
+
+TO START FRESH: close the server window, delete the .wrangler folder, start again.

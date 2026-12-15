@@ -1,0 +1,22 @@
+# Vijaya Career Ready Technologies (VCRT)
+
+> Software testing and test automation training in Kumbakonam, Tamil Nadu, India, with online and offline classroom options. Courses cover Selenium with C#, Playwright with Python, API automation, SQL and database testing, automation frameworks and testing with AI. Founder and trainer: Umapathy K, with 28+ years of industry experience, including around 20 years working with Fortune 500 clients.
+
+Contact: +91 97910 32469 (phone and WhatsApp), vcrtech@zohomail.in
+Address: 8/25, State Bank Colony Extension, Kumbakonam, Tamil Nadu, India
+
+## Main pages
+- [Home](https://vcrt.pages.dev/): courses, books, projects, trainer profile, final-year project ideas, learning path and enquiry form.
+- [QA Practice Lab](https://vcrt.pages.dev/practice/): 700 practice questions in 7 categories (Selenium C#, Playwright Python, API testing, SQL, automation framework, manual testing, AI testing). Learners register with an email address, attempt each question, then see the expected answer and an explanation, and get a summary after every practice session.
+
+## Courses
+- Selenium with C#: Learn browser automation, locators, waits, test organisation, and framework fundamentals with C#.
+- Playwright with Python: Build reliable browser tests using Playwright, Python, assertions, fixtures, and practical test patterns.
+- API Automation: Practise automating API tests, validating responses, checking status codes, and building reusable API test flows.
+- SQL & DB Testing: Learn SQL queries and validate data, relationships, and backend results as part of software testing.
+- ADO for Test Automation: Use Azure DevOps to organise test work, track bugs, manage test plans, and support automation workflows.
+- Framework Development: Design a maintainable automation framework with reusable components, configuration, reporting, and clear structure.
+- Testing with AI: Explore responsible, practical uses of AI for test ideas, test data, automation assistance, and debugging—with human review.
+
+## Learning resources
+- [Manual to Automation Job Ready Pack](https://topmate.io/umapathy_k/2442650): a digital PDF resource (no physical book is shipped). A free sample is available at https://topmate.io/umapathy_k/2444117.
