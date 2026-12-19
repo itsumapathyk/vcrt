@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#10233f">
+  <link rel="icon" href="/favicon.ico">
+  <title>Confirm your email | Vijaya Career Ready Technologies</title>
+  <style>
+    :root { --navy: #10233f; --blue: #2457d6; --green: #24a56a; --ink: #182235; --muted: #637087; --paper: #f6f8fc; --line: #e4e9f2; --red: #b42318; --amber: #a96300; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); background: radial-gradient(circle at 80% 10%, rgba(36,87,214,.10), transparent 30%), linear-gradient(135deg,#f7f9ff 0%,#eef4ff 100%); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    header { background: rgba(255,255,255,.95); border-bottom: 1px solid var(--line); }
+    .bar { width: min(1120px, calc(100% - 40px)); margin: 0 auto; min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand-logo { display: block; width: 200px; max-width: 46vw; height: 60px; object-fit: contain; object-position: left center; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 12px 19px; border-radius: 10px; background: var(--blue); color: #fff; font-weight: 750; border: 0; cursor: pointer; font: inherit; font-weight: 750; }
+    .btn.green { background: var(--green); }
+    .btn.outline { background: transparent; border: 1px solid #cbd5e5; color: var(--navy); }
+    a:focus-visible, button:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+    main { flex: 1; display: grid; place-items: center; padding: 40px 20px; }
+    .card { width: min(560px, 100%); background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 40px 30px; text-align: center; box-shadow: 0 18px 48px rgba(16,35,63,.10); }
+    .icon { width: 68px; height: 68px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center; font-size: 34px; font-weight: 900; }
+    .icon.ok { background: #e4f8ed; color: #137849; }
+    .icon.bad { background: #fff3df; color: var(--amber); }
+    .icon.err { background: #fef3f2; color: var(--red); }
+    .spinner { width: 40px; height: 40px; margin: 0 auto 18px; border: 4px solid #dbe5fb; border-top-color: var(--blue); border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    h1 { color: var(--navy); font-size: 28px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -.5px; }
+    p { color: var(--muted); margin: 0 0 12px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 24px; }
+    [hidden] { display: none !important; }
+    footer { padding: 20px; text-align: center; font-size: 13px; color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a href="/" aria-label="Vijaya Career Ready Technologies home"><img class="brand-logo" src="/assets/vcrt-logo.jpg" alt="Vijaya Career Ready Technologies logo"></a>
+      <a class="btn outline" href="/">Home</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="card" role="status" aria-live="polite">
+
+      <div id="s-loading">
+        <div class="spinner" aria-hidden="true"></div>
+        <h1>Confirming your email…</h1>
+        <p>This takes a few seconds.</p>
+      </div>
+
+      <div id="s-ok" hidden>
+        <div class="icon ok" aria-hidden="true">✓</div>
+        <h1>Email confirmed</h1>
+        <p>Thank you. Your email address is confirmed and your enquiry is with us.</p>
+        <p>We will reply by email soon, usually within one to two working days.</p>
+        <div class="actions">
+          <a class="btn green" href="/">Back to home</a>
+          <a class="btn outline" href="/practice/">Try the QA Practice Lab</a>
+        </div>
+      </div>
+
+      <div id="s-invalid" hidden>
+        <div class="icon bad" aria-hidden="true">!</div>
+        <h1>Link not valid</h1>
+        <p>This confirmation link is not valid, or it has already been used. If you already confirmed your email, you do not need to do anything else.</p>
+        <p>If you need help, contact us on WhatsApp at +91 97910 32469.</p>
+        <div class="actions">
+          <a class="btn green" href="https://wa.me/919791032469" target="_blank" rel="noopener noreferrer">WhatsApp us ↗</a>
+          <a class="btn outline" href="/contact.html">Send a new enquiry</a>
+        </div>
+      </div>
+
+      <div id="s-error" hidden>
+        <div class="icon err" aria-hidden="true">×</div>
+        <h1>We could not check your link</h1>
+        <p>This is usually a temporary problem. Please check your connection and try again.</p>
+        <div class="actions">
+          <button class="btn" id="retry" type="button">Try again</button>
+          <a class="btn outline" href="https://wa.me/919791032469" target="_blank" rel="noopener noreferrer">WhatsApp us ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>© <span id="year"></span> Vijaya Career Ready Technologies · Kumbakonam, Tamil Nadu</footer>
+
+  <script>
+    // ====== SETTINGS ======
+    // Same Apps Script Web app URL (ends in /exec) as in contact.html.
+    var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyZbCVTG-_GJEOGwoR4xQfolLJNuFefGrDcGHL-kRhbjXddOBBtN5a1OzuAAO74qaJiEw/exec';
+    // ======================
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    var states = ['s-loading', 's-ok', 's-invalid', 's-error'];
+    function show(id) {
+      states.forEach(function (s) { document.getElementById(s).hidden = (s !== id); });
+      var h = document.querySelector('#' + id + ' h1');
+      if (h) document.title = h.textContent + ' | Vijaya Career Ready Technologies';
+    }
+
+    function confirmEmail() {
+      var token = new URLSearchParams(location.search).get('v') || '';
+      // Tokens are UUIDs; anything else cannot be valid, so skip the network call.
+      if (!/^[0-9a-f-]{36}$/.test(token)) { show('s-invalid'); return; }
+      if (SCRIPT_URL.indexOf('PASTE_') === 0) { show('s-error'); return; }
+
+      show('s-loading');
+      fetch(SCRIPT_URL + '?v=' + encodeURIComponent(token) + '&format=json')
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res && res.ok) {
+            show('s-ok');
+            // Remove the single-use token from the address bar and history.
+            if (history.replaceState) history.replaceState(null, '', location.pathname);
+          } else if (res && res.error === 'server') {
+            show('s-error');
+          } else {
+            show('s-invalid');
+          }
+        })
+        .catch(function () { show('s-error'); });
+    }
+
+    document.getElementById('retry').addEventListener('click', confirmEmail);
+    confirmEmail();
+  </script>
+</body>
+</html>
