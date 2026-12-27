@@ -21,10 +21,9 @@ window.VCRT_ARTICLES = [
     source: "LinkedIn"
   },
   {
-    id: "linkedin-article-1",
-    /* TODO: replace this title and summary with the real ones for this article */
-    title: "Read my latest article on LinkedIn",
-    summary: "Practical software testing insights from Umapathy K. Open the article on LinkedIn to read it in full.",
+    id: "playwright-architecture-explained",
+    title: "Playwright Architecture Explained: How It Works and Why It Matters",
+    summary: "How Playwright works under the hood, and why understanding its architecture helps you write faster, more reliable automation.",
     url: "https://lnkd.in/p/daGyNUB9",
     source: "LinkedIn"
   }
