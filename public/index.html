@@ -488,6 +488,7 @@ margin-right: auto;
     @media (max-width: 560px) { .hero-title { letter-spacing: -1.2px; } }
     @media (max-width: 600px) { .hero .hero-title { font-size: clamp(34px, 9vw, 44px); letter-spacing: -1px; } }
   </style>
+  <link rel="stylesheet" href="/assets/articles.css">
 </head>
 <body>
   <header>
@@ -498,7 +499,7 @@ margin-right: auto;
       </a>
       <nav class="nav-links" id="site-nav" aria-label="Main navigation">
         <a href="#final-year-projects">Final Year Projects</a>
-        <a href="#courses">Courses</a><a href="#books">Books</a><a class="nav-lab" href="/practice/">Practice Lab</a><a href="playwrightdemo.html">Playwright Demo Lab</a><a href="#projects">Projects</a><a href="#trainer">Trainer</a><a href="#why-us">Why Us</a><a href="/contact.html">Contact</a>
+        <a href="#courses">Courses</a><a href="#books">Books</a><a href="/articles/" data-articles-menu>Articles</a><a class="nav-lab" href="/practice/">Practice Lab</a><a href="playwrightdemo.html">Playwright Demo Lab</a><a href="#projects">Projects</a><a href="#trainer">Trainer</a><a href="#why-us">Why Us</a><a href="/contact.html">Contact</a>
       </nav>
       <a class="btn" href="/contact.html">Enquire Now ↗</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">☰</button>
@@ -805,6 +806,17 @@ margin-right: auto;
         <p class="book-note">The complete pack is a digital PDF download. View the Topmate page for current price and purchase details; no physical book is shipped.</p>
       </div>
     </section>
+    <section id="articles" aria-label="Latest articles">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Articles</div>
+          <h2>Latest from the trainer</h2>
+          <p>Practical reading on software testing, Selenium, Playwright and test automation.</p>
+        </div>
+        <div class="art-grid" data-articles-latest data-limit="3"></div>
+        <p class="art-more"><a class="btn outline" href="/articles/">View all articles &rarr;</a></p>
+      </div>
+    </section>
     <section class="project-section" id="projects">
       <div class="container">
         <div class="section-head">
@@ -1006,5 +1018,7 @@ margin-right: auto;
       document.head.appendChild(s);
     })();
   </script>
+<script src="/assets/articles.js"></script>
+  <script src="/assets/articles-ui.js"></script>
 </body>
 </html>
