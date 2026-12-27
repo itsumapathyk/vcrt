@@ -104,6 +104,7 @@
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
   </style>
+  <link rel="stylesheet" href="/assets/articles.css">
 </head>
 <body>
   <header>
@@ -115,6 +116,7 @@
       <nav class="nav-links" aria-label="Main navigation">
         <a href="/#courses">Courses</a>
         <a href="/#books">Books</a>
+        <a href="/articles/" data-articles-menu>Articles</a>
         <a href="/practice/">Practice Lab</a>
         <a href="/#trainer">Trainer</a>
         <a href="/#why-us">Why Us</a>
@@ -308,5 +310,7 @@
         .then(function () { btn.disabled = false; btn.textContent = oldLabel; });
     });
   </script>
+<script src="/assets/articles.js"></script>
+  <script src="/assets/articles-ui.js"></script>
 </body>
 </html>

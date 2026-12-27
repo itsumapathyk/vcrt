@@ -230,6 +230,7 @@ textarea.plain{font-family:inherit;font-size:1rem}
   .catlist span{font-size:.88rem;color:var(--mute)}
   @media(max-width:640px){.hbar{grid-template-columns:100px 1fr 46px}.gate{padding:24px 18px}.panel.tabbody{padding:18px 14px 22px}}
 </style>
+  <link rel="stylesheet" href="/assets/articles.css">
 </head>
 <body>
 <a class="skip" href="#lab">Skip to the practice lab</a>
@@ -238,7 +239,7 @@ textarea.plain{font-family:inherit;font-size:1rem}
   <div class="wrap nav">
     <a class="brand" href="/" aria-label="Vijaya Career Ready Technologies home"><img class="brand-logo" src="/assets/vcrt-logo.jpg" alt="Vijaya Career Ready Technologies logo"></a>
     <nav class="nav-links" id="site-nav" aria-label="Main navigation">
-      <a href="/#final-year-projects">Final Year Projects</a><a href="/#courses">Courses</a><a href="/#books">Books</a><a class="nav-lab" href="/practice/" aria-current="page">Practice Lab</a><a href="/#projects">Projects</a><a href="/#trainer">Trainer</a><a href="/#why-us">Why Us</a><a href="/#contact">Contact</a>
+      <a href="/#final-year-projects">Final Year Projects</a><a href="/#courses">Courses</a><a href="/#books">Books</a><a href="/articles/" data-articles-menu>Articles</a><a class="nav-lab" href="/practice/" aria-current="page">Practice Lab</a><a href="/#projects">Projects</a><a href="/#trainer">Trainer</a><a href="/#why-us">Why Us</a><a href="/#contact">Contact</a>
     </nav>
     <a class="btn" href="/#contact">Enquire Now &#8599;</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">&#9776;</button>
@@ -309,5 +310,7 @@ textarea.plain{font-family:inherit;font-size:1rem}
   window.addEventListener('resize',function(){if(window.innerWidth>1180)setOpen(false);});
 })();
 </script>
+<script src="/assets/articles.js"></script>
+  <script src="/assets/articles-ui.js"></script>
 </body>
 </html>
