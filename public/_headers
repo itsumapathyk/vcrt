@@ -1,0 +1,7 @@
+# Always fetch the article list fresh, so new or edited articles show right after a deploy.
+/assets/articles.js
+  Cache-Control: no-cache
+/assets/articles-ui.js
+  Cache-Control: no-cache
+/assets/articles.css
+  Cache-Control: no-cache
